@@ -1,0 +1,170 @@
+===================================CREATE PROJECT AND APP THEN MAKE HttpResponse FROM BOTH=============================================
+
+Fist need to make a virtual Inviroment
+
+--------In Macbook-------------
+pyhton -m venu myenv
+source myenv/bin/activate
+
+--------In Withdows------------
+pyhton -m venu myenv
+source .\myenv\Scripts\activate
+
+
+-------Install django-------
+pip install django
+python -m dajngo --version
+
+-------make project & apps ------
+django-admin startproject project_name
+djnago-admin startapp app_name
+
+-------For run server---------
+python mangae.py runserver (For run this command u must have to be inside of the project)
+
+
+''''''''About Django'''''''
+
+Here by creating project we can a folder name as same as we given for project. And this folder have 3 aliment one folder same name, a database, and a manage.py file
+schoolManagemnet----schoolManagement, db.sqlite3, manage.py      
+                           v
+                           V
+                           v
+                           some file but not have views.py file
+                        
+
+
+-----------For create a url and make a view by http------------
+You have to do two work (i) update urls and (ii) create a views.py 
+
+update urls.py____
+
+---old look---
+
+from django.contrib import admin
+from django.urls import path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+]
+
+---By update----
+
+from django.contrib import admin
+from django.urls import path
+from . import views 
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("home/", views.home),
+]
+
+make views.py____
+
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("<center> <h1> Modther folder Home page </h1> </center>")
+ 
+====> Now After run the file you just go to the browser and put home and see the result dear
+
+
+===============================Upto this I learn how to create a urls and views form Mother file========
+
+----Let's do same thing by creat a app---- yuuu huuu let's goo....
+
+django-admin startapp student (By this command I make a app ''listen cearfully must be run this comand in side the package eithr it will created outside then you can't be able to handel this)
+
+That will be you project foldes derling
+
+schoolManagement
+ |
+ --- schoolManagement -inside-> _pycache_ (folder) and 6 python file 
+ |
+ --- manage.py
+ |
+ --- db.sqlite3
+ |
+ --- student (app)
+          |
+          |--- migraitons (folder )
+          |--- 6 pyhton file (Have views.py but not have the urls.py file)
+
+
+
+----Now Inside the app----
+>> you can't see urls.py file but you can see views.py file AM I RIGHT BABY?
+
+Now you have to create a urls.oy file
+BUT BUT BUT.... BEfore this you have to told the main(project) setting.py that you creat a app
+
+lets go for it____
+
+(inside setting.py) 
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "studnet",    <<-- Here I add my app name <--|
+]
+
+<<<<- Now you have to creat the urls.py and update the views.py file ->>>>
+
+(urls.py)
+from django.urls import path, include
+from . import views
+
+urlpatterns = [
+    path("", views.home),
+    path("dashboard/", views.dashboard),
+]
+
+(views.py)
+from django.http import HttpResponse
+
+# Create your views here.
+def home(request):
+    return HttpResponse("<center> <h1> Home page of student app </h1> </center>")
+
+def dashboard(request):
+    return HttpResponse("<center> <h1> Dashboard of student app </h1> </center>")
+
+------Now last you have to update your mother folder urls.py-----
+
+
+from django.contrib import admin
+from django.urls import path, include
+from . import views
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", views.home),
+    path("dashboard/", views.dashboard),
+    path('student/', include('student.urls')), <--- Here add this line for urls
+]
+
+
+================SUMMARY==============
+ 
+Firstly, creat a enviromet then install django
+
+make django project 
+run project
+
+Then update urls.py and create views.py
+
+
+For app have 3 stage
+
+1 -> Need to inisilize form setting.py
+2 -> create urls.py and write code
+3 -> update views.py
+4 -> Then must update the main urls.py, that means sink app urls.py file with the main urls.py file
+
+
+
+
+
